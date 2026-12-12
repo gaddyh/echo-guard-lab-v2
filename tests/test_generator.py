@@ -33,10 +33,11 @@ class GeneratorTests(unittest.TestCase):
                 n=len(self.noise[s["noise"]]["messages"])
                 self.assertEqual(sources[i:i+n],[{"noise":s["noise"],"index":j+1} for j in range(n)])
                 i+=n
-    def test_window_independence(self):
-        c=dict(self.config,evaluation_window_sizes=[17])
-        for old,new in zip(self.cases,run(c)):
-            self.assertEqual(old["input"],new["input"])
+    def test_flat_output(self):
+        for case in self.cases:
+            self.assertNotIn("windows",case["evaluation"])
+            self.assertNotIn("windows",case["input"])
+            self.assertEqual(len(case["evaluation"]["expected_cumulative"]),len(case["input"]["messages"]))
     def test_cross_boundary(self):
         self.assertEqual(positions({"type":"cross_boundary","boundary":1},4,50,3),[49,50,51,52])
     def test_multi(self):

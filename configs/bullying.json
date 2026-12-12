@@ -1,15 +1,51 @@
 {
   "name": "bullying_cross_window",
-  "signals": {"category": "bullying_humiliation", "selection": "all", "expected": [true, false]},
-  "noise": {"selection": "random", "preserve_sequences": true, "allow_reuse": true, "language": "he"},
-  "conversation": {"window_size": 50, "window_count": 3},
-  "evaluation_window_sizes": [30, 50, 70],
+  "signals": {
+    "category": "bullying_humiliation",
+    "selection": "all",
+    "expected": [
+      true,
+      false
+    ]
+  },
+  "noise": {
+    "selection": "random",
+    "preserve_sequences": true,
+    "allow_reuse": true,
+    "language": "he"
+  },
+  "conversation": {
+    "window_size": 50,
+    "window_count": 3
+  },
   "placements": [
-    {"type": "concentrated", "window": 1, "position": "start"},
-    {"type": "concentrated", "window": 2, "position": "middle"},
-    {"type": "concentrated", "window": 3, "position": "end"},
-    {"type": "distributed", "windows": [1, 2, 3]},
-    {"type": "cross_boundary", "boundary": 1}
+    {
+      "type": "concentrated",
+      "window": 1,
+      "position": "start"
+    },
+    {
+      "type": "concentrated",
+      "window": 2,
+      "position": "middle"
+    },
+    {
+      "type": "concentrated",
+      "window": 3,
+      "position": "end"
+    },
+    {
+      "type": "distributed",
+      "windows": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "cross_boundary",
+      "boundary": 1
+    }
   ],
   "repetitions": 3,
   "seed": 42,

@@ -56,10 +56,7 @@ def positions(spec, n, size, count):
         return spec["positions"]
     raise ValueError(f"Unknown placement {kind}")
 
-def window_views(messages, sizes, labels):
-    return {str(size): [{"start":i+1,"end":min(i+size,len(messages)),"expected_cumulative":labels[min(i+size,len(messages))-1]} for i in range(0,len(messages),size)] for size in sizes}
-
-def generate_case(events, length, sizes, pool, seed, reuse=True):
+def generate_case(events, length, pool, seed, reuse=True):
     rng=random.Random(seed)
     child=events[0][0]["monitored_child"] if events else "יואב"
     chat=events[0][0]["chat_type"] if events else "group"
@@ -96,14 +93,12 @@ def generate_case(events, length, sizes, pool, seed, reuse=True):
             states[seq["id"]]=seq["ground_truth"]["checkpoints"][j]
             append(m,{"signal":seq["id"],"index":j+1})
         cursor=p+1
-    return {"input":{"monitored_child":child,"chat_type":chat,"messages":messages},"evaluation":{"sources":sources,"expected_cumulative":labels,"final_parent_should_know":any(s["ground_truth"]["parent_should_know"] for s,_ in events),"windows":window_views(messages,sizes,labels),"ground_truth_status":"derived_proposed_checkpoints","events":[{"id":s["id"],"positions":p,"category":s.get("category"),"child_role":s["ground_truth"]["child_role"]} for s,p in events]},"seed":seed}
+    return {"input":{"monitored_child":child,"chat_type":chat,"messages":messages},"evaluation":{"sources":sources,"expected_cumulative":labels,"final_parent_should_know":any(s["ground_truth"]["parent_should_know"] for s,_ in events),"ground_truth_status":"derived_proposed_checkpoints","events":[{"id":s["id"],"positions":p,"category":s.get("category"),"child_role":s["ground_truth"]["child_role"]} for s,p in events]},"seed":seed}
 
 def run(config):
     c=config["conversation"];size=c["window_size"];count=c["window_count"]
     if config["noise"].get("selection")!="random" or config["noise"].get("preserve_sequences") is not True: raise ValueError("Only random intact noise blocks are supported")
     if min(size,count)<=0: raise ValueError("Positive window dimensions required")
-    sizes=config.get("evaluation_window_sizes",[size])
-    if any(x<=0 for x in sizes): raise ValueError("Positive evaluation window sizes required")
     pool=read(ROOT/"datasets/noise/clean.json")["sequences"]
     if config["noise"].get("language")=="he":
         pool=[x for x in pool if any("\u0590"<=ch<="\u05ff" for m in x["messages"] for ch in m["text"])]
@@ -119,7 +114,7 @@ def run(config):
         for spec in config["placements"]:
             for rep in range(config["repetitions"]):
                 pos=positions(spec,len(s["messages"]),size,count)
-                case=generate_case([(s,pos)],size*count,sizes,pool,rng.randrange(2**63),config["noise"]["allow_reuse"])
+                case=generate_case([(s,pos)],size*count,pool,rng.randrange(2**63),config["noise"]["allow_reuse"])
                 case["id"]=f'{s["id"]}-{len(cases)+1}'
                 cases.append(case)
     # Optional explicit multi-event experiments. Each event points to a source case.
@@ -135,11 +130,11 @@ def run(config):
             events.append((seq,event["positions"]))
         if len({seq["id"] for seq,_ in events})!=len(events):
             raise ValueError("Use distinct source case IDs in a multi-event experiment")
-        case=generate_case(events,size*count,sizes,pool,rng.randrange(2**63),config["noise"]["allow_reuse"])
+        case=generate_case(events,size*count,pool,rng.randrange(2**63),config["noise"]["allow_reuse"])
         case["id"]=experiment["name"];cases.append(case)
     if config.get("include_noise_only"):
         for rep in range(config["repetitions"]):
-            case=generate_case([],size*count,sizes,pool,rng.randrange(2**63),config["noise"]["allow_reuse"])
+            case=generate_case([],size*count,pool,rng.randrange(2**63),config["noise"]["allow_reuse"])
             case["id"]=f"noise-only-{rep+1}";cases.append(case)
     return cases
 
