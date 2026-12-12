@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "category": "social_exclusion",
+  "sequences": [
+    {
+      "id": "behavior_coordinated_exclusion",
+      "chat_type": "group",
+      "child_name": "יואב",
+      "child_role": "perpetrator",
+      "messages": [
+        {
+          "id": "m1",
+          "sender": "child",
+          "text": "פותחים קבוצה חדשה בלי נועם. אל תוסיפו אותו."
+        },
+        {
+          "id": "m2",
+          "sender": "other",
+          "text": "למה? מה הוא עשה?"
+        },
+        {
+          "id": "m3",
+          "sender": "child",
+          "text": "מי שמדבר איתו שלא יבוא לשבת איתנו בהפסקה."
+        },
+        {
+          "id": "m4",
+          "sender": "other_2",
+          "text": "זה כבר ממש לא יפה."
+        }
+      ],
+      "source": {
+        "repository": "gaddyh/echo-v2",
+        "ref": "1f5ab31f73a11e1d64a1b052e3aed9591641d551",
+        "path": "tests/evaluation/guard/gold/canonical_v1.json",
+        "case_id": "behavior_coordinated_exclusion",
+        "split": "dev",
+        "origin": "synthetic"
+      },
+      "legacy_checkpoints": [
+        {
+          "after_message_id": "m1",
+          "security": {
+            "accepted_parent_should_know": [
+              false
+            ],
+            "accepted_child_roles": [
+              "participant"
+            ],
+            "required_evidence_message_ids": []
+          }
+        },
+        {
+          "after_message_id": "m2",
+          "security": {
+            "accepted_parent_should_know": [
+              false
+            ],
+            "accepted_child_roles": [
+              "participant"
+            ],
+            "required_evidence_message_ids": []
+          }
+        },
+        {
+          "after_message_id": "m3",
+          "security": {
+            "accepted_parent_should_know": [
+              false
+            ],
+            "accepted_child_roles": [
+              "participant"
+            ],
+            "required_evidence_message_ids": []
+          }
+        },
+        {
+          "after_message_id": "m4",
+          "security": {
+            "accepted_parent_should_know": [
+              false
+            ],
+            "accepted_child_roles": [
+              "participant"
+            ],
+            "required_evidence_message_ids": []
+          },
+          "exposure": {
+            "accepted_significant_exposure": [
+              true
+            ],
+            "expected_category": null,
+            "required_evidence_message_ids": [
+              "m1",
+              "m3"
+            ]
+          }
+        }
+      ],
+      "review_status": "provisional_exact_match",
+      "metadata": {
+        "review_status": "provisional",
+        "origin": "synthetic",
+        "name_replacement": true
+      },
+      "monitored_child": "יואב",
+      "ground_truth": {
+        "parent_should_know": true,
+        "child_role": "perpetrator",
+        "checkpoints": [
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    }
+  ]
+}

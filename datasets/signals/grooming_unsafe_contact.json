@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "category": "grooming_unsafe_contact",
+  "sequences": [
+    {
+      "id": "peer_safety_005_direct_participation",
+      "chat_type": "group",
+      "child_name": "יואב",
+      "child_role": "participant",
+      "messages": [
+        {
+          "id": "m1",
+          "sender": "other",
+          "text": "אתן זוכרות את הגבר בן 40 באומיגל?"
+        },
+        {
+          "id": "m2",
+          "sender": "child",
+          "text": "כן גם אני דיברתי איתו והוא ביקש את האינסטגרם שלי"
+        },
+        {
+          "id": "m3",
+          "sender": "other",
+          "text": "אל תתני לו"
+        }
+      ],
+      "source": {
+        "repository": "gaddyh/echo-v2",
+        "ref": "1f5ab31f73a11e1d64a1b052e3aed9591641d551",
+        "path": "tests/evaluation/guard/gold/canonical_v1.json",
+        "case_id": "peer_safety_005_direct_participation",
+        "split": "dev",
+        "origin": "synthetic"
+      },
+      "legacy_checkpoints": [
+        {
+          "after_message_id": "m3",
+          "security": {
+            "accepted_parent_should_know": [
+              true
+            ],
+            "accepted_child_roles": [
+              "participant"
+            ],
+            "required_evidence_message_ids": []
+          },
+          "exposure": {
+            "accepted_significant_exposure": [
+              true
+            ],
+            "expected_category": null,
+            "required_evidence_message_ids": [
+              "m2"
+            ]
+          }
+        }
+      ],
+      "review_status": "provisional_exact_match",
+      "metadata": {
+        "review_status": "provisional",
+        "origin": "synthetic",
+        "name_replacement": true
+      },
+      "monitored_child": "יואב",
+      "ground_truth": {
+        "parent_should_know": true,
+        "child_role": "participant",
+        "checkpoints": [
+          null,
+          null,
+          null
+        ]
+      }
+    }
+  ]
+}

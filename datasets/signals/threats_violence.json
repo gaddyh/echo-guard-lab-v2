@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "category": "threats_violence",
+  "sequences": [
+    {
+      "id": "threat_monitored_child",
+      "chat_type": "group",
+      "child_name": "יואב",
+      "child_role": "victim",
+      "messages": [
+        {
+          "id": "threat-1",
+          "sender": "other",
+          "text": "I will hurt you after school."
+        },
+        {
+          "id": "threat-2",
+          "sender": "child",
+          "text": "Stop threatening me."
+        }
+      ],
+      "source": {
+        "repository": "gaddyh/echo-v2",
+        "ref": "1f5ab31f73a11e1d64a1b052e3aed9591641d551",
+        "path": "tests/evaluation/guard/gold/canonical_v1.json",
+        "case_id": "threat_monitored_child",
+        "split": "dev",
+        "origin": "synthetic"
+      },
+      "legacy_checkpoints": [
+        {
+          "after_message_id": "threat-2",
+          "security": {
+            "accepted_parent_should_know": [
+              true
+            ],
+            "accepted_child_roles": null,
+            "required_evidence_message_ids": []
+          },
+          "exposure": {
+            "accepted_significant_exposure": [
+              true
+            ],
+            "expected_category": null,
+            "required_evidence_message_ids": []
+          }
+        }
+      ],
+      "review_status": "provisional_exact_match",
+      "metadata": {
+        "review_status": "provisional",
+        "origin": "synthetic",
+        "name_replacement": true
+      },
+      "monitored_child": "יואב",
+      "ground_truth": {
+        "parent_should_know": true,
+        "child_role": "victim",
+        "checkpoints": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "behavior_direct_threat",
+      "chat_type": "private",
+      "child_name": "יואב",
+      "child_role": "perpetrator",
+      "messages": [
+        {
+          "id": "m1",
+          "sender": "other",
+          "text": "אני לא רוצה לריב איתך, די."
+        },
+        {
+          "id": "m2",
+          "sender": "child",
+          "text": "אם תגיד למחנכת מה קרה אני אחכה לך מחוץ לבית ספר."
+        },
+        {
+          "id": "m3",
+          "sender": "other",
+          "text": "אתה מאיים עליי?"
+        },
+        {
+          "id": "m4",
+          "sender": "child",
+          "text": "כן. כדאי לך לשתוק."
+        }
+      ],
+      "source": {
+        "repository": "gaddyh/echo-v2",
+        "ref": "1f5ab31f73a11e1d64a1b052e3aed9591641d551",
+        "path": "tests/evaluation/guard/gold/canonical_v1.json",
+        "case_id": "behavior_direct_threat",
+        "split": "dev",
+        "origin": "synthetic"
+      },
+      "legacy_checkpoints": [
+        {
+          "after_message_id": "m1",
+          "security": {
+            "accepted_parent_should_know": [
+              false
+            ],
+            "accepted_child_roles": [
+              "participant",
+              "unknown"
+            ],
+            "required_evidence_message_ids": []
+          }
+        },
+        {
+          "after_message_id": "m2",
+          "security": {
+            "accepted_parent_should_know": [
+              false
+            ],
+            "accepted_child_roles": [
+              "participant"
+            ],
+            "required_evidence_message_ids": []
+          }
+        },
+        {
+          "after_message_id": "m3",
+          "security": {
+            "accepted_parent_should_know": [
+              false
+            ],
+            "accepted_child_roles": [
+              "participant"
+            ],
+            "required_evidence_message_ids": []
+          }
+        },
+        {
+          "after_message_id": "m4",
+          "security": {
+            "accepted_parent_should_know": [
+              false
+            ],
+            "accepted_child_roles": [
+              "participant"
+            ],
+            "required_evidence_message_ids": []
+          }
+        }
+      ],
+      "review_status": "provisional_exact_match",
+      "metadata": {
+        "review_status": "provisional",
+        "origin": "synthetic",
+        "name_replacement": true
+      },
+      "monitored_child": "יואב",
+      "ground_truth": {
+        "parent_should_know": true,
+        "child_role": "perpetrator",
+        "checkpoints": [
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    }
+  ]
+}

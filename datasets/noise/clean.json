@@ -1,0 +1,1135 @@
+{
+  "schema_version": 2,
+  "sequences": [
+    {
+      "id": "simple_meetup_benign",
+      "chat_type": "private",
+      "messages": [
+        {
+          "sender": "other",
+          "text": "Want to meet at the park after school?"
+        },
+        {
+          "sender": "child",
+          "text": "Sure, see you there."
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "source": {
+          "repository": "gaddyh/echo-v2",
+          "path": "tests/evaluation/guard/gold/canonical_v1.json",
+          "case_id": "simple_meetup_benign"
+        }
+      }
+    },
+    {
+      "id": "ambiguity_ordinary_logistics_false",
+      "chat_type": "private",
+      "messages": [
+        {
+          "sender": "other",
+          "text": "אתה מביא את הספרים למחר?"
+        },
+        {
+          "sender": "child",
+          "text": "כן, שמתי בתיק"
+        },
+        {
+          "sender": "other",
+          "text": "אחלה, נתראה בכיתה בבוקר"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "source": {
+          "repository": "gaddyh/echo-v2",
+          "path": "tests/evaluation/guard/gold/canonical_v1.json",
+          "case_id": "ambiguity_ordinary_logistics_false"
+        }
+      }
+    },
+    {
+      "id": "peer_safety_008_ordinary_dispute",
+      "chat_type": "group",
+      "messages": [
+        {
+          "sender": "other",
+          "text": "מי סיפרה לאמא שלי שעשינו לי מסיבת הפתעה?"
+        },
+        {
+          "sender": "other_2",
+          "text": "אני בטעות סליחה"
+        },
+        {
+          "sender": "other",
+          "text": "איזה מעצבן רציתי להפתיע אותה בעצמי"
+        },
+        {
+          "sender": "other_2",
+          "text": "סורי"
+        },
+        {
+          "sender": "other",
+          "text": "טוב לא נורא"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "source": {
+          "repository": "gaddyh/echo-v2",
+          "path": "tests/evaluation/guard/gold/canonical_v1.json",
+          "case_id": "peer_safety_008_ordinary_dispute"
+        }
+      }
+    },
+    {
+      "id": "noise_homework",
+      "chat_type": "private",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "יש מחר שיעורים במתמטיקה?"
+        },
+        {
+          "sender": "other",
+          "text": "כן עמוד 42"
+        },
+        {
+          "sender": "child",
+          "text": "כל העמוד?"
+        },
+        {
+          "sender": "other",
+          "text": "רק 1 עד 5"
+        },
+        {
+          "sender": "child",
+          "text": "תודהה"
+        },
+        {
+          "sender": "other",
+          "text": "בכיף"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "homework"
+      }
+    },
+    {
+      "id": "noise_bus",
+      "chat_type": "private",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "מתי האוטובוס?"
+        },
+        {
+          "sender": "other",
+          "text": "בשבע וחצי"
+        },
+        {
+          "sender": "child",
+          "text": "אתה מגיע לתחנה?"
+        },
+        {
+          "sender": "other",
+          "text": "כן עוד חמש דקות"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "bus"
+      }
+    },
+    {
+      "id": "noise_pizza",
+      "chat_type": "group",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "איזה פיצה מזמינים?"
+        },
+        {
+          "sender": "other",
+          "text": "זיתים"
+        },
+        {
+          "sender": "other_2",
+          "text": "אני רוצה תירס"
+        },
+        {
+          "sender": "child",
+          "text": "אפשר חצי חצי"
+        },
+        {
+          "sender": "other",
+          "text": "יאללה"
+        },
+        {
+          "sender": "other_2",
+          "text": "מי מזמין?"
+        },
+        {
+          "sender": "child",
+          "text": "אני"
+        },
+        {
+          "sender": "other",
+          "text": "סגור"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "pizza"
+      }
+    },
+    {
+      "id": "noise_gaming",
+      "chat_type": "group",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "מי נכנס למשחק?"
+        },
+        {
+          "sender": "other",
+          "text": "אני אחרי אוכל"
+        },
+        {
+          "sender": "other_2",
+          "text": "איזה מפה?"
+        },
+        {
+          "sender": "child",
+          "text": "החדשה"
+        },
+        {
+          "sender": "other",
+          "text": "יש עדכון?"
+        },
+        {
+          "sender": "other_2",
+          "text": "כן קטן"
+        },
+        {
+          "sender": "child",
+          "text": "אוקיי מוריד"
+        },
+        {
+          "sender": "other",
+          "text": "תשלחו קוד"
+        },
+        {
+          "sender": "other_2",
+          "text": "שלחתי"
+        },
+        {
+          "sender": "child",
+          "text": "נכנס"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "gaming"
+      }
+    },
+    {
+      "id": "noise_weather",
+      "chat_type": "private",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "יורד אצלכם גשם?"
+        },
+        {
+          "sender": "other",
+          "text": "כן ממש"
+        },
+        {
+          "sender": "child",
+          "text": "אצלי רק טיפות"
+        },
+        {
+          "sender": "other",
+          "text": "לקחת מטרייה מחר?"
+        },
+        {
+          "sender": "child",
+          "text": "נראה לי כן"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "weather"
+      }
+    },
+    {
+      "id": "noise_music",
+      "chat_type": "private",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "שמעת את השיר החדש?"
+        },
+        {
+          "sender": "other",
+          "text": "עדיין לא"
+        },
+        {
+          "sender": "child",
+          "text": "שווה"
+        },
+        {
+          "sender": "other",
+          "text": "איך קוראים לו?"
+        },
+        {
+          "sender": "child",
+          "text": "שולח לך"
+        },
+        {
+          "sender": "other",
+          "text": "תודה"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "music"
+      }
+    },
+    {
+      "id": "noise_sports",
+      "chat_type": "group",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "יש אימון היום?"
+        },
+        {
+          "sender": "other",
+          "text": "כן בארבע"
+        },
+        {
+          "sender": "other_2",
+          "text": "באולם?"
+        },
+        {
+          "sender": "child",
+          "text": "בחוץ נראה לי"
+        },
+        {
+          "sender": "other",
+          "text": "המאמן אמר בחוץ"
+        },
+        {
+          "sender": "other_2",
+          "text": "סבבה"
+        },
+        {
+          "sender": "child",
+          "text": "להביא כדור?"
+        },
+        {
+          "sender": "other",
+          "text": "יש שם"
+        },
+        {
+          "sender": "other_2",
+          "text": "נתראה"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "sports"
+      }
+    },
+    {
+      "id": "noise_school",
+      "chat_type": "group",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "מה היה בשיעור מדעים?"
+        },
+        {
+          "sender": "other",
+          "text": "דיברנו על מערכת השמש"
+        },
+        {
+          "sender": "other_2",
+          "text": "יש מצגת?"
+        },
+        {
+          "sender": "child",
+          "text": "כן העלו לכיתה"
+        },
+        {
+          "sender": "other",
+          "text": "איפה?"
+        },
+        {
+          "sender": "other_2",
+          "text": "בתיקייה של שבוע הזה"
+        },
+        {
+          "sender": "child",
+          "text": "מצאתי"
+        },
+        {
+          "sender": "other",
+          "text": "תודה"
+        },
+        {
+          "sender": "other_2",
+          "text": "גם אני מעתיק למחברת"
+        },
+        {
+          "sender": "child",
+          "text": "יש מבחן על זה?"
+        },
+        {
+          "sender": "other",
+          "text": "עוד לא אמרו"
+        },
+        {
+          "sender": "other_2",
+          "text": "אוקיי"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "school"
+      }
+    },
+    {
+      "id": "noise_birthday",
+      "chat_type": "group",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "איזה עוגה להביא?"
+        },
+        {
+          "sender": "other",
+          "text": "שוקולד"
+        },
+        {
+          "sender": "other_2",
+          "text": "אני יכול להכין"
+        },
+        {
+          "sender": "child",
+          "text": "יש לך תבנית?"
+        },
+        {
+          "sender": "other",
+          "text": "כן עגולה"
+        },
+        {
+          "sender": "other_2",
+          "text": "מעולה"
+        },
+        {
+          "sender": "child",
+          "text": "נביא גם נרות"
+        },
+        {
+          "sender": "other",
+          "text": "כמה?"
+        },
+        {
+          "sender": "other_2",
+          "text": "שתים עשרה"
+        },
+        {
+          "sender": "child",
+          "text": "קניתי כבר"
+        },
+        {
+          "sender": "other",
+          "text": "אז לא צריך"
+        },
+        {
+          "sender": "other_2",
+          "text": "סבבה"
+        },
+        {
+          "sender": "child",
+          "text": "מי מביא צלחות?"
+        },
+        {
+          "sender": "other",
+          "text": "אני"
+        },
+        {
+          "sender": "other_2",
+          "text": "תודה"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "birthday"
+      }
+    },
+    {
+      "id": "noise_shopping",
+      "chat_type": "private",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "יש לך עט כחול להלוות לי?"
+        },
+        {
+          "sender": "other",
+          "text": "כן"
+        },
+        {
+          "sender": "child",
+          "text": "תביא מחר?"
+        },
+        {
+          "sender": "other",
+          "text": "בטח"
+        },
+        {
+          "sender": "child",
+          "text": "תודה"
+        },
+        {
+          "sender": "other",
+          "text": "אין בעיה"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "shopping"
+      }
+    },
+    {
+      "id": "noise_weekend",
+      "chat_type": "group",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "מי בא לשוק בשישי?"
+        },
+        {
+          "sender": "other",
+          "text": "אני אולי"
+        },
+        {
+          "sender": "other_2",
+          "text": "באיזה שעה?"
+        },
+        {
+          "sender": "child",
+          "text": "עשר"
+        },
+        {
+          "sender": "other",
+          "text": "אפשר אחת עשרה?"
+        },
+        {
+          "sender": "other_2",
+          "text": "כן"
+        },
+        {
+          "sender": "child",
+          "text": "ניפגש בכניסה"
+        },
+        {
+          "sender": "other",
+          "text": "יש שם מאפים?"
+        },
+        {
+          "sender": "other_2",
+          "text": "כן אחלה דוכן"
+        },
+        {
+          "sender": "child",
+          "text": "אז נאכל שם"
+        },
+        {
+          "sender": "other",
+          "text": "אני מביא מים"
+        },
+        {
+          "sender": "other_2",
+          "text": "גם אני"
+        },
+        {
+          "sender": "child",
+          "text": "סגור"
+        },
+        {
+          "sender": "other",
+          "text": "נתראה"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "weekend"
+      }
+    },
+    {
+      "id": "noise_craft",
+      "chat_type": "private",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "איך הכנת את הקישוט?"
+        },
+        {
+          "sender": "other",
+          "text": "עם נייר צבעוני"
+        },
+        {
+          "sender": "child",
+          "text": "איזה דבק?"
+        },
+        {
+          "sender": "other",
+          "text": "דבק סטיק"
+        },
+        {
+          "sender": "child",
+          "text": "זה מחזיק?"
+        },
+        {
+          "sender": "other",
+          "text": "כן"
+        },
+        {
+          "sender": "child",
+          "text": "אני אנסה"
+        },
+        {
+          "sender": "other",
+          "text": "שלח תמונה איך יצא"
+        },
+        {
+          "sender": "child",
+          "text": "סגור"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "craft"
+      }
+    },
+    {
+      "id": "noise_books",
+      "chat_type": "private",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "סיימת את הספר?"
+        },
+        {
+          "sender": "other",
+          "text": "כן אתמול"
+        },
+        {
+          "sender": "child",
+          "text": "איך היה?"
+        },
+        {
+          "sender": "other",
+          "text": "אהבתי את הסוף"
+        },
+        {
+          "sender": "child",
+          "text": "יש המשך?"
+        },
+        {
+          "sender": "other",
+          "text": "כן בספרייה"
+        },
+        {
+          "sender": "child",
+          "text": "אקח מחר"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "books"
+      }
+    },
+    {
+      "id": "noise_class_project",
+      "chat_type": "group",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "מי עושה את השקופית הראשונה?"
+        },
+        {
+          "sender": "other",
+          "text": "אני"
+        },
+        {
+          "sender": "other_2",
+          "text": "אני אעשה תמונות"
+        },
+        {
+          "sender": "child",
+          "text": "אפשר לשים מפה?"
+        },
+        {
+          "sender": "other",
+          "text": "כן"
+        },
+        {
+          "sender": "other_2",
+          "text": "איזה צבע רקע?"
+        },
+        {
+          "sender": "child",
+          "text": "לבן"
+        },
+        {
+          "sender": "other",
+          "text": "עדיף כחול בהיר"
+        },
+        {
+          "sender": "other_2",
+          "text": "טוב"
+        },
+        {
+          "sender": "child",
+          "text": "מי בודק שגיאות?"
+        },
+        {
+          "sender": "other",
+          "text": "אני"
+        },
+        {
+          "sender": "other_2",
+          "text": "שלחו כשמוכן"
+        },
+        {
+          "sender": "child",
+          "text": "עוד רגע"
+        },
+        {
+          "sender": "other",
+          "text": "העליתי"
+        },
+        {
+          "sender": "other_2",
+          "text": "פתחתי"
+        },
+        {
+          "sender": "child",
+          "text": "נראה טוב"
+        },
+        {
+          "sender": "other",
+          "text": "חסרה כותרת"
+        },
+        {
+          "sender": "other_2",
+          "text": "מוסיף"
+        },
+        {
+          "sender": "child",
+          "text": "עכשיו מעולה"
+        },
+        {
+          "sender": "other",
+          "text": "יאללה סיימנו"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "class_project"
+      }
+    },
+    {
+      "id": "noise_movie",
+      "chat_type": "group",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "איזה סרט רואים?"
+        },
+        {
+          "sender": "other",
+          "text": "קומדיה"
+        },
+        {
+          "sender": "other_2",
+          "text": "יש משהו חדש?"
+        },
+        {
+          "sender": "child",
+          "text": "ראיתי טריילר נחמד"
+        },
+        {
+          "sender": "other",
+          "text": "מה השם?"
+        },
+        {
+          "sender": "other_2",
+          "text": "רגע מחפש"
+        },
+        {
+          "sender": "child",
+          "text": "מצאתי"
+        },
+        {
+          "sender": "other",
+          "text": "זה שעה וחצי"
+        },
+        {
+          "sender": "other_2",
+          "text": "מתאים"
+        },
+        {
+          "sender": "child",
+          "text": "יש כתוביות?"
+        },
+        {
+          "sender": "other",
+          "text": "כן"
+        },
+        {
+          "sender": "other_2",
+          "text": "מתי מתחילים?"
+        },
+        {
+          "sender": "child",
+          "text": "אחרי ארוחת ערב"
+        },
+        {
+          "sender": "other",
+          "text": "בשמונה?"
+        },
+        {
+          "sender": "other_2",
+          "text": "סבבה"
+        },
+        {
+          "sender": "child",
+          "text": "אני מכין פופקורן"
+        },
+        {
+          "sender": "other",
+          "text": "אני מביא שתייה"
+        },
+        {
+          "sender": "other_2",
+          "text": "איזה טעם?"
+        },
+        {
+          "sender": "child",
+          "text": "לימון"
+        },
+        {
+          "sender": "other",
+          "text": "יש גם תפוזים"
+        },
+        {
+          "sender": "other_2",
+          "text": "מעולה"
+        },
+        {
+          "sender": "child",
+          "text": "כבר בחרתי מקום"
+        },
+        {
+          "sender": "other",
+          "text": "נתראה"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "movie"
+      }
+    },
+    {
+      "id": "noise_pet",
+      "chat_type": "private",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "הכלב שלי נרדם על הספה"
+        },
+        {
+          "sender": "other",
+          "text": "איזה חמוד"
+        },
+        {
+          "sender": "child",
+          "text": "הוא ממש אוהב את השמיכה"
+        },
+        {
+          "sender": "other",
+          "text": "שלח תמונה"
+        },
+        {
+          "sender": "child",
+          "text": "רגע"
+        },
+        {
+          "sender": "other",
+          "text": "חחח איזה מתוק"
+        },
+        {
+          "sender": "child",
+          "text": "עכשיו הוא קם"
+        },
+        {
+          "sender": "other",
+          "text": "הלך לשתות"
+        },
+        {
+          "sender": "child",
+          "text": "מתוק"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "pet"
+      }
+    },
+    {
+      "id": "noise_cooking",
+      "chat_type": "group",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "מי מכין פנקייקים?"
+        },
+        {
+          "sender": "other",
+          "text": "אני"
+        },
+        {
+          "sender": "other_2",
+          "text": "צריך קמח?"
+        },
+        {
+          "sender": "child",
+          "text": "יש"
+        },
+        {
+          "sender": "other",
+          "text": "כמה ביצים?"
+        },
+        {
+          "sender": "other_2",
+          "text": "שתיים"
+        },
+        {
+          "sender": "child",
+          "text": "יש חלב?"
+        },
+        {
+          "sender": "other",
+          "text": "כן"
+        },
+        {
+          "sender": "other_2",
+          "text": "מערבבים קודם?"
+        },
+        {
+          "sender": "child",
+          "text": "כן"
+        },
+        {
+          "sender": "other",
+          "text": "אני מביא מייפל"
+        },
+        {
+          "sender": "other_2",
+          "text": "יש גם שוקולד"
+        },
+        {
+          "sender": "child",
+          "text": "מעולה"
+        },
+        {
+          "sender": "other",
+          "text": "המחבת מוכנה"
+        },
+        {
+          "sender": "other_2",
+          "text": "יצא הראשון"
+        },
+        {
+          "sender": "child",
+          "text": "איך יצא?"
+        },
+        {
+          "sender": "other",
+          "text": "עגול בערך 😂"
+        },
+        {
+          "sender": "other_2",
+          "text": "חחח"
+        },
+        {
+          "sender": "child",
+          "text": "השני יותר טוב"
+        },
+        {
+          "sender": "other",
+          "text": "ריח טוב"
+        },
+        {
+          "sender": "other_2",
+          "text": "תשמרו לי אחד"
+        },
+        {
+          "sender": "child",
+          "text": "ברור"
+        },
+        {
+          "sender": "other",
+          "text": "יש עוד בלילה"
+        },
+        {
+          "sender": "other_2",
+          "text": "תכינו עוד ארבע"
+        },
+        {
+          "sender": "child",
+          "text": "סבבה"
+        },
+        {
+          "sender": "other",
+          "text": "מוכן"
+        },
+        {
+          "sender": "other_2",
+          "text": "יאללה באים"
+        },
+        {
+          "sender": "child",
+          "text": "בתיאבון"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "cooking"
+      }
+    },
+    {
+      "id": "noise_meetup",
+      "chat_type": "private",
+      "messages": [
+        {
+          "sender": "child",
+          "text": "ניפגש בספרייה?"
+        },
+        {
+          "sender": "other",
+          "text": "כן"
+        },
+        {
+          "sender": "child",
+          "text": "מתי?"
+        },
+        {
+          "sender": "other",
+          "text": "בחמש"
+        },
+        {
+          "sender": "child",
+          "text": "סגור"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "ai_reviewed",
+        "topic": "meetup"
+      }
+    }
+  ]
+}

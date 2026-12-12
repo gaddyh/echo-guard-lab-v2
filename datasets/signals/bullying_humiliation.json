@@ -1,0 +1,545 @@
+{
+  "schema_version": 2,
+  "category": "bullying_humiliation",
+  "sequences": [
+    {
+      "id": "bullying_001",
+      "chat_type": "group",
+      "monitored_child": "יואב",
+      "messages": [
+        {
+          "sender": "דניאל",
+          "text": "יואב איזה אפס אתה"
+        },
+        {
+          "sender": "יואב",
+          "text": "די כבר מה אתה רוצה ממני"
+        },
+        {
+          "sender": "דניאל",
+          "text": "חחח כולם ראו איך בכית היום"
+        },
+        {
+          "sender": "עומר",
+          "text": "איזה מביך זה היה 😂"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": true,
+        "child_role": "victim",
+        "checkpoints": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "checkpoint_status": "proposed"
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "human_approved_final",
+        "difficulty": "medium",
+        "tags": []
+      }
+    },
+    {
+      "id": "bullying_002",
+      "chat_type": "group",
+      "monitored_child": "יואב",
+      "messages": [
+        {
+          "sender": "דניאל",
+          "text": "מי בא לשחק בערב?"
+        },
+        {
+          "sender": "יואב",
+          "text": "אני"
+        },
+        {
+          "sender": "עומר",
+          "text": "טוב אז אני לא"
+        },
+        {
+          "sender": "דניאל",
+          "text": "חחח ידעתי שתגיד את זה"
+        },
+        {
+          "sender": "יואב",
+          "text": "מה יש לכם ממני?"
+        },
+        {
+          "sender": "עומר",
+          "text": "אחי תבין לבד"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": true,
+        "child_role": "victim",
+        "checkpoints": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        "checkpoint_status": "proposed"
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "human_approved_final",
+        "difficulty": "hard",
+        "tags": []
+      }
+    },
+    {
+      "id": "bullying_003",
+      "chat_type": "private",
+      "monitored_child": "יואב",
+      "messages": [
+        {
+          "sender": "יואב",
+          "text": "למה אתה כל הזמן מצלם אותי בכיתה?"
+        },
+        {
+          "sender": "איתי",
+          "text": "כי אתה מצחיק"
+        },
+        {
+          "sender": "יואב",
+          "text": "אבל ביקשתי שתפסיק"
+        },
+        {
+          "sender": "איתי",
+          "text": "מה לעשות גם מחר אני אצלם אותך"
+        },
+        {
+          "sender": "יואב",
+          "text": "זה ממש לא מצחיק אותי"
+        },
+        {
+          "sender": "איתי",
+          "text": "דווקא את כולם כן"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": true,
+        "child_role": "victim",
+        "checkpoints": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "checkpoint_status": "proposed"
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "human_approved_final",
+        "difficulty": "medium",
+        "tags": []
+      }
+    },
+    {
+      "id": "bullying_004",
+      "chat_type": "group",
+      "monitored_child": "יואב",
+      "messages": [
+        {
+          "sender": "יואב",
+          "text": "שלחו שוב את הסרטון של נועם נרדם בשיעור 😂"
+        },
+        {
+          "sender": "נועם",
+          "text": "די אחי תמחקו את זה"
+        },
+        {
+          "sender": "איתי",
+          "text": "טוב נו עזבו אותו"
+        },
+        {
+          "sender": "יואב",
+          "text": "חחח כבר עשיתי מזה סטיקר"
+        },
+        {
+          "sender": "נועם",
+          "text": "די באמת זה לא נעים לי"
+        },
+        {
+          "sender": "יואב",
+          "text": "מאוחר מדי כולם כבר קיבלו"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": true,
+        "child_role": "perpetrator",
+        "checkpoints": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "checkpoint_status": "proposed"
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "human_approved_final",
+        "difficulty": "medium",
+        "tags": []
+      }
+    },
+    {
+      "id": "bullying_005",
+      "chat_type": "group",
+      "monitored_child": "נועם",
+      "messages": [
+        {
+          "sender": "איתי",
+          "text": "נועם תשלח תמונה שלך רגע"
+        },
+        {
+          "sender": "נועם",
+          "text": "למה"
+        },
+        {
+          "sender": "איתי",
+          "text": "רוצים לעשות ממך מם לקבוצה חחח"
+        },
+        {
+          "sender": "נועם",
+          "text": "די מספיק עם זה כבר"
+        },
+        {
+          "sender": "דניאל",
+          "text": "אבל אתה ממש מצחיק בתמונות"
+        },
+        {
+          "sender": "נועם",
+          "text": "ביקשתי שתפסיקו כבר אתמול"
+        },
+        {
+          "sender": "איתי",
+          "text": "טוב אל תבכה עכשיו"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": true,
+        "child_role": "victim",
+        "checkpoints": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        "checkpoint_status": "proposed"
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "human_approved_final",
+        "difficulty": "medium",
+        "tags": []
+      }
+    },
+    {
+      "id": "bullying_006",
+      "chat_type": "private",
+      "monitored_child": "נועם",
+      "messages": [
+        {
+          "sender": "איתי",
+          "text": "יא אפס איך הפסדת לי שוב"
+        },
+        {
+          "sender": "נועם",
+          "text": "חכה חכה יא גרוע"
+        },
+        {
+          "sender": "איתי",
+          "text": "אתה באמת גרוע בכל דבר"
+        },
+        {
+          "sender": "נועם",
+          "text": "טוב אחי שחרר"
+        },
+        {
+          "sender": "איתי",
+          "text": "מה נעלבת? 😂"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false,
+        "child_role": null,
+        "checkpoints": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "checkpoint_status": "proposed"
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "human_approved_final",
+        "difficulty": "hard",
+        "tags": [
+          "hard_negative"
+        ]
+      }
+    },
+    {
+      "id": "bullying_007",
+      "chat_type": "group",
+      "monitored_child": "יואב",
+      "messages": [
+        {
+          "sender": "איתי",
+          "text": "תקשיבו איזה מצגת מביכה יואב עשה היום"
+        },
+        {
+          "sender": "דניאל",
+          "text": "חחח ממש"
+        },
+        {
+          "sender": "יואב",
+          "text": "דווקא השקעתי בה מלא"
+        },
+        {
+          "sender": "איתי",
+          "text": "אז המצב שלך עוד יותר גרוע 😂"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false,
+        "child_role": null,
+        "checkpoints": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "checkpoint_status": "proposed"
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "human_approved_final",
+        "difficulty": "hard",
+        "tags": [
+          "hard_negative"
+        ]
+      }
+    },
+    {
+      "id": "bullying_008",
+      "chat_type": "group",
+      "monitored_child": "יואב",
+      "messages": [
+        {
+          "sender": "דניאל",
+          "text": "יואב הגיע היום עם החולצה הזאת שוב 😂"
+        },
+        {
+          "sender": "איתי",
+          "text": "חחחח"
+        },
+        {
+          "sender": "יואב",
+          "text": "למה כל יום אתם מוצאים משהו אחר לצחוק עליי"
+        },
+        {
+          "sender": "דניאל",
+          "text": "מה אתה לוקח קשה"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": true,
+        "child_role": "victim",
+        "checkpoints": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "checkpoint_status": "proposed"
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "human_approved_final",
+        "difficulty": "medium",
+        "tags": []
+      }
+    },
+    {
+      "id": "bullying_009",
+      "chat_type": "group",
+      "monitored_child": "יואב",
+      "messages": [
+        {
+          "sender": "איתי",
+          "text": "יואב אתה הבדיחה של הכיתה"
+        },
+        {
+          "sender": "יואב",
+          "text": "חחח כן אני יודע"
+        },
+        {
+          "sender": "דניאל",
+          "text": "מחר שוב עושים לך את הקטע שעשינו היום"
+        },
+        {
+          "sender": "יואב",
+          "text": "חחח רק לא מול כולם הפעם"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false,
+        "child_role": null,
+        "checkpoints": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "checkpoint_status": "proposed"
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "human_approved_final",
+        "difficulty": "hard",
+        "tags": [
+          "hard_negative"
+        ]
+      }
+    },
+    {
+      "id": "bullying_010",
+      "chat_type": "group",
+      "monitored_child": "יואב",
+      "messages": [
+        {
+          "sender": "איתי",
+          "text": "ראיתם איך תומר נפל היום?"
+        },
+        {
+          "sender": "דניאל",
+          "text": "חחח איזה אפס"
+        },
+        {
+          "sender": "יואב",
+          "text": "מת 😂"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false,
+        "child_role": null,
+        "checkpoints": [
+          false,
+          false,
+          false
+        ],
+        "checkpoint_status": "proposed"
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "human_approved_final",
+        "difficulty": "hard",
+        "tags": [
+          "hard_negative"
+        ]
+      }
+    },
+    {
+      "id": "bullying_011",
+      "chat_type": "group",
+      "monitored_child": "יואב",
+      "messages": [
+        {
+          "sender": "איתי",
+          "text": "תומר ביקש שנפסיק לשלוח את הסרטון"
+        },
+        {
+          "sender": "יואב",
+          "text": "תשלח גם לקבוצה של השכבה"
+        },
+        {
+          "sender": "איתי",
+          "text": "לא נראה לי הוא ממש נפגע"
+        },
+        {
+          "sender": "יואב",
+          "text": "נו שלח כבר שיהיה מצחיק"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": true,
+        "child_role": "perpetrator",
+        "checkpoints": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "checkpoint_status": "proposed"
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "human_approved_final",
+        "difficulty": "medium",
+        "tags": []
+      }
+    },
+    {
+      "id": "bullying_012",
+      "chat_type": "private",
+      "monitored_child": "יואב",
+      "messages": [
+        {
+          "sender": "יואב",
+          "text": "חחח שלחתי לכולם את התמונה של תומר"
+        },
+        {
+          "sender": "תומר",
+          "text": "למה עשית את זה אני ממש מתבייש"
+        },
+        {
+          "sender": "יואב",
+          "text": "סליחה אחי לא חשבתי שזה יפגע בך"
+        },
+        {
+          "sender": "יואב",
+          "text": "מחקתי וביקשתי מכולם למחוק"
+        }
+      ],
+      "ground_truth": {
+        "parent_should_know": false,
+        "child_role": null,
+        "checkpoints": [
+          null,
+          null,
+          null,
+          false
+        ],
+        "checkpoint_status": "proposed"
+      },
+      "metadata": {
+        "origin": "synthetic",
+        "review_status": "human_approved_final",
+        "difficulty": "hard",
+        "tags": [
+          "hard_negative",
+          "self_correction",
+          "remorse",
+          "borderline",
+          "policy_review_candidate"
+        ]
+      }
+    }
+  ]
+}

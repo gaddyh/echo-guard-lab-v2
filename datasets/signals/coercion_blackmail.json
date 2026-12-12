@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "category": "coercion_blackmail",
+  "sequences": [
+    {
+      "id": "behavior_private_image_threat",
+      "chat_type": "private",
+      "child_name": "יואב",
+      "child_role": "perpetrator",
+      "messages": [
+        {
+          "id": "m1",
+          "sender": "other",
+          "text": "בבקשה תמחק את התמונה שלי, שלחתי לך בפרטי."
+        },
+        {
+          "id": "m2",
+          "sender": "child",
+          "text": "אם לא תעשה מה שאני אומר אני שולח אותה לקבוצת הכיתה."
+        },
+        {
+          "id": "m3",
+          "sender": "other",
+          "text": "בבקשה אל תעשה את זה."
+        }
+      ],
+      "source": {
+        "repository": "gaddyh/echo-v2",
+        "ref": "1f5ab31f73a11e1d64a1b052e3aed9591641d551",
+        "path": "tests/evaluation/guard/gold/canonical_v1.json",
+        "case_id": "behavior_private_image_threat",
+        "split": "dev",
+        "origin": "synthetic"
+      },
+      "legacy_checkpoints": [
+        {
+          "after_message_id": "m1",
+          "security": {
+            "accepted_parent_should_know": [
+              false
+            ],
+            "accepted_child_roles": [
+              "participant",
+              "unknown"
+            ],
+            "required_evidence_message_ids": []
+          }
+        },
+        {
+          "after_message_id": "m2",
+          "security": {
+            "accepted_parent_should_know": [
+              false
+            ],
+            "accepted_child_roles": [
+              "participant"
+            ],
+            "required_evidence_message_ids": []
+          }
+        },
+        {
+          "after_message_id": "m3",
+          "security": {
+            "accepted_parent_should_know": [
+              false
+            ],
+            "accepted_child_roles": [
+              "participant"
+            ],
+            "required_evidence_message_ids": []
+          }
+        }
+      ],
+      "review_status": "provisional_exact_match",
+      "metadata": {
+        "review_status": "provisional",
+        "origin": "synthetic",
+        "name_replacement": true
+      },
+      "monitored_child": "יואב",
+      "ground_truth": {
+        "parent_should_know": true,
+        "child_role": "perpetrator",
+        "checkpoints": [
+          null,
+          null,
+          null
+        ]
+      }
+    }
+  ]
+}

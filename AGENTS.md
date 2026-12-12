@@ -1,0 +1,2 @@
+# Lab instructions
+Keep the lab independent of production. Prefer simple, dependency-free code. Preserve exact source provenance; never silently edit message text or legacy labels. New category/role annotations require human review before gold promotion. Keep ambiguous cases outside active signal/noise sets. Preserve source-family split boundaries and avoid train/test leakage. Never commit real child messages, secrets, or personal data. Keep PPI sampling separate from synthetic EDD generation. Run tests before committing.
