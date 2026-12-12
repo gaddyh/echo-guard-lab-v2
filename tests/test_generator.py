@@ -1,6 +1,6 @@
 import unittest
 import random
-from lab.generate import ROOT, run, read, positions
+from lab.generate import ROOT, run, read, positions, generate_case
 class GeneratorTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -21,8 +21,32 @@ class GeneratorTests(unittest.TestCase):
                     self.assertEqual(m,self.source[source["signal"]]["messages"][source["index"]-1])
                 else:
                     self.assertEqual(m["text"],self.noise[source["noise"]]["messages"][source["index"]-1]["text"])
+                    self.assertEqual(m.get("is_monitored_child"),self.noise[source["noise"]]["messages"][source["index"]-1].get("is_monitored_child"))
             self.assertEqual(ev["expected_cumulative"][-1],ev["final_parent_should_know"])
-            self.assertEqual(set(case["input"]),{"monitored_child","chat_type","messages"})
+            self.assertEqual(set(case["input"]),{"context","messages"})
+    def test_identity_contract(self):
+        for path in [* (ROOT/"datasets/signals").glob("*.json"), *(ROOT/"datasets/noise").glob("*.json")]:
+            for seq in read(path)["sequences"]:
+                self.assertEqual(set(seq["context"]),{"monitored_child","chat_type"})
+                for m in seq["messages"]:
+                    self.assertNotIn(m["sender"],{"child","other","other_2","other_3"})
+                    self.assertNotIn("id",m)
+                    if "is_monitored_child" in m:
+                        self.assertIs(m["is_monitored_child"],True)
+                        self.assertEqual(m["sender"],seq["context"]["monitored_child"])
+        for case in self.cases:
+            child=case["input"]["context"]["monitored_child"]
+            for m in case["input"]["messages"]:
+                self.assertNotIn("id",m)
+                if "is_monitored_child" in m:
+                    self.assertIs(m["is_monitored_child"],True)
+                    self.assertEqual(m["sender"],child)
+    def test_same_name_different_people(self):
+        seq={"id":"duplicate","context":{"monitored_child":"יואב","chat_type":"group"},
+             "messages":[{"sender":"יואב","text":"hi"},{"sender":"יואב","is_monitored_child":True,"text":"hello"}],
+             "ground_truth":{"checkpoints":[False,False],"parent_should_know":False,"child_role":None}}
+        example=generate_case([(seq,[1,2])],2,list(self.noise.values()),42)
+        self.assertEqual(example["input"]["messages"],seq["messages"])
     def test_intact_noise(self):
         for case in self.cases:
             sources=case["evaluation"]["sources"]

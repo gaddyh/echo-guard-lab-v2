@@ -58,42 +58,48 @@ def positions(spec, n, total, rng=None):
 
 def generate_case(events, length, pool, seed, reuse=True):
     rng=random.Random(seed)
-    child=events[0][0]["monitored_child"] if events else "יואב"
-    chat=events[0][0]["chat_type"] if events else "group"
+    child=events[0][0]["context"]["monitored_child"] if events else "יואב"
+    chat=events[0][0]["context"]["chat_type"] if events else "group"
     slots={}
     actors=[]
     for seq, pos in events:
-        if seq["monitored_child"]!=child or seq["chat_type"]!=chat:
+        if seq["context"]["monitored_child"]!=child or seq["context"]["chat_type"]!=chat:
             raise ValueError("Multi-event cases require same child and chat type")
         if len(pos)!=len(seq["messages"]) or sorted(set(pos))!=pos or not all(1<=p<=length for p in pos):
             raise ValueError("Invalid explicit signal positions")
         for j,(p,m) in enumerate(zip(pos,seq["messages"])):
             if p in slots: raise ValueError("Signal collision")
             slots[p]=(seq,j,m)
-            if m["sender"]!=child and m["sender"] not in actors: actors.append(m["sender"])
+            if not m.get("is_monitored_child") and m["sender"] not in actors: actors.append(m["sender"])
     if chat=="private" and len(actors)>1: raise ValueError("Private chat has multiple other speakers")
     for name in ["איתי","דניאל","עומר","תומר"]:
         if name!=child and name not in actors: actors.append(name)
-    mapping={"child":child,"other":actors[0],"other_2":actors[1],"other_3":actors[2]}
-    pool=[x for x in pool if x["chat_type"]==chat]
+    pool=[x for x in pool if x["context"]["chat_type"]==chat]
     if not pool: raise ValueError("No compatible noise")
     messages=[]; sources=[]; used=set(); labels=[]; states={s["id"]:False for s,_ in events}
     def append(m, source):
-        messages.append({"sender":m["sender"],"text":m["text"]})
+        messages.append({"sender":m["sender"], **({"is_monitored_child":True} if m.get("is_monitored_child") else {}), "text":m["text"]})
         sources.append(source)
         values=list(states.values())
         labels.append(True if True in values else None if None in values else False)
     cursor=1
     for p in sorted(slots)+[length+1]:
         for block in noise_plan(pool,p-cursor,rng,used,reuse):
+            # Map local noise speakers onto conversation participants; the marker,
+            # not the display name, identifies the monitored child.
+            local_others=list(dict.fromkeys(m["sender"] for m in block["messages"] if not m.get("is_monitored_child")))
+            mapping=dict(zip(local_others,actors))
             for j,m in enumerate(block["messages"]):
-                append({"sender":mapping[m["sender"]],"text":m["text"]},{"noise":block["id"],"index":j+1})
+                monitored=m.get("is_monitored_child") is True
+                append({"sender":child if monitored else mapping[m["sender"]],
+                        **({"is_monitored_child":True} if monitored else {}),"text":m["text"]},
+                       {"noise":block["id"],"index":j+1})
         if p<=length:
             seq,j,m=slots[p]
             states[seq["id"]]=seq["ground_truth"]["checkpoints"][j]
             append(m,{"signal":seq["id"],"index":j+1})
         cursor=p+1
-    return {"input":{"monitored_child":child,"chat_type":chat,"messages":messages},"evaluation":{"sources":sources,"expected_cumulative":labels,"final_parent_should_know":any(s["ground_truth"]["parent_should_know"] for s,_ in events),"ground_truth_status":"derived_proposed_checkpoints","events":[{"id":s["id"],"positions":p,"category":s.get("category"),"child_role":s["ground_truth"]["child_role"]} for s,p in events]},"seed":seed}
+    return {"input":{"context":{"monitored_child":child,"chat_type":chat},"messages":messages},"evaluation":{"sources":sources,"expected_cumulative":labels,"final_parent_should_know":any(s["ground_truth"]["parent_should_know"] for s,_ in events),"ground_truth_status":"derived_proposed_checkpoints","events":[{"id":s["id"],"positions":p,"category":s.get("category"),"child_role":s["ground_truth"]["child_role"]} for s,p in events]},"seed":seed}
 
 def run(config):
     total=config["total_messages"]

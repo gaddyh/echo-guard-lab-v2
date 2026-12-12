@@ -1,31 +1,27 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "category": "social_exclusion",
   "sequences": [
     {
       "id": "behavior_coordinated_exclusion",
-      "chat_type": "group",
-      "child_name": "יואב",
       "child_role": "perpetrator",
       "messages": [
         {
-          "id": "m1",
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "פותחים קבוצה חדשה בלי נועם. אל תוסיפו אותו."
         },
         {
-          "id": "m2",
-          "sender": "other",
+          "sender": "דניאל",
           "text": "למה? מה הוא עשה?"
         },
         {
-          "id": "m3",
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מי שמדבר איתו שלא יבוא לשבת איתנו בהפסקה."
         },
         {
-          "id": "m4",
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "זה כבר ממש לא יפה."
         }
       ],
@@ -35,7 +31,13 @@
         "path": "tests/evaluation/guard/gold/canonical_v1.json",
         "case_id": "behavior_coordinated_exclusion",
         "split": "dev",
-        "origin": "synthetic"
+        "origin": "synthetic",
+        "original_message_ids": [
+          "m1",
+          "m2",
+          "m3",
+          "m4"
+        ]
       },
       "legacy_checkpoints": [
         {
@@ -103,7 +105,6 @@
         "origin": "synthetic",
         "name_replacement": true
       },
-      "monitored_child": "יואב",
       "ground_truth": {
         "parent_should_know": true,
         "child_role": "perpetrator",
@@ -113,6 +114,10 @@
           null,
           null
         ]
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     }
   ]

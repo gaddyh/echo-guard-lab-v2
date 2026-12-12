@@ -1,16 +1,16 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "sequences": [
     {
       "id": "simple_meetup_benign",
-      "chat_type": "private",
       "messages": [
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "Want to meet at the park after school?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "Sure, see you there."
         }
       ],
@@ -25,22 +25,26 @@
           "path": "tests/evaluation/guard/gold/canonical_v1.json",
           "case_id": "simple_meetup_benign"
         }
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     },
     {
       "id": "ambiguity_ordinary_logistics_false",
-      "chat_type": "private",
       "messages": [
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אתה מביא את הספרים למחר?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "כן, שמתי בתיק"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אחלה, נתראה בכיתה בבוקר"
         }
       ],
@@ -55,30 +59,33 @@
           "path": "tests/evaluation/guard/gold/canonical_v1.json",
           "case_id": "ambiguity_ordinary_logistics_false"
         }
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     },
     {
       "id": "peer_safety_008_ordinary_dispute",
-      "chat_type": "group",
       "messages": [
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "מי סיפרה לאמא שלי שעשינו לי מסיבת הפתעה?"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "אני בטעות סליחה"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "איזה מעצבן רציתי להפתיע אותה בעצמי"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "סורי"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "טוב לא נורא"
         }
       ],
@@ -93,34 +100,40 @@
           "path": "tests/evaluation/guard/gold/canonical_v1.json",
           "case_id": "peer_safety_008_ordinary_dispute"
         }
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "noise_homework",
-      "chat_type": "private",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "יש מחר שיעורים במתמטיקה?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כן עמוד 42"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "כל העמוד?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "רק 1 עד 5"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "תודהה"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "בכיף"
         }
       ],
@@ -131,26 +144,31 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "homework"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     },
     {
       "id": "noise_bus",
-      "chat_type": "private",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מתי האוטובוס?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "בשבע וחצי"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אתה מגיע לתחנה?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כן עוד חמש דקות"
         }
       ],
@@ -161,42 +179,48 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "bus"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     },
     {
       "id": "noise_pizza",
-      "chat_type": "group",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "איזה פיצה מזמינים?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "זיתים"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "אני רוצה תירס"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אפשר חצי חצי"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "יאללה"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "מי מזמין?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אני"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "סגור"
         }
       ],
@@ -207,50 +231,57 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "pizza"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "noise_gaming",
-      "chat_type": "group",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מי נכנס למשחק?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אני אחרי אוכל"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "איזה מפה?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "החדשה"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "יש עדכון?"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "כן קטן"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אוקיי מוריד"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "תשלחו קוד"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "שלחתי"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "נכנס"
         }
       ],
@@ -261,30 +292,36 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "gaming"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "noise_weather",
-      "chat_type": "private",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "יורד אצלכם גשם?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כן ממש"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אצלי רק טיפות"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "לקחת מטרייה מחר?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "נראה לי כן"
         }
       ],
@@ -295,34 +332,40 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "weather"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     },
     {
       "id": "noise_music",
-      "chat_type": "private",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "שמעת את השיר החדש?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "עדיין לא"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "שווה"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "איך קוראים לו?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "שולח לך"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "תודה"
         }
       ],
@@ -333,46 +376,52 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "music"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     },
     {
       "id": "noise_sports",
-      "chat_type": "group",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "יש אימון היום?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כן בארבע"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "באולם?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "בחוץ נראה לי"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "המאמן אמר בחוץ"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "סבבה"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "להביא כדור?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "יש שם"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "נתראה"
         }
       ],
@@ -383,58 +432,65 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "sports"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "noise_school",
-      "chat_type": "group",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מה היה בשיעור מדעים?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "דיברנו על מערכת השמש"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "יש מצגת?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "כן העלו לכיתה"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "איפה?"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "בתיקייה של שבוע הזה"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מצאתי"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "תודה"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "גם אני מעתיק למחברת"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "יש מבחן על זה?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "עוד לא אמרו"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "אוקיי"
         }
       ],
@@ -445,70 +501,78 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "school"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "noise_birthday",
-      "chat_type": "group",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "איזה עוגה להביא?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "שוקולד"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "אני יכול להכין"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "יש לך תבנית?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כן עגולה"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "מעולה"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "נביא גם נרות"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כמה?"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "שתים עשרה"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "קניתי כבר"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אז לא צריך"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "סבבה"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מי מביא צלחות?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אני"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "תודה"
         }
       ],
@@ -519,34 +583,40 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "birthday"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "noise_shopping",
-      "chat_type": "private",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "יש לך עט כחול להלוות לי?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כן"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "תביא מחר?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "בטח"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "תודה"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אין בעיה"
         }
       ],
@@ -557,66 +627,74 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "shopping"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     },
     {
       "id": "noise_weekend",
-      "chat_type": "group",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מי בא לשוק בשישי?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אני אולי"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "באיזה שעה?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "עשר"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אפשר אחת עשרה?"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "כן"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "ניפגש בכניסה"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "יש שם מאפים?"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "כן אחלה דוכן"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אז נאכל שם"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אני מביא מים"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "גם אני"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "סגור"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "נתראה"
         }
       ],
@@ -627,46 +705,54 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "weekend"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "noise_craft",
-      "chat_type": "private",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "איך הכנת את הקישוט?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "עם נייר צבעוני"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "איזה דבק?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "דבק סטיק"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "זה מחזיק?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כן"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אני אנסה"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "שלח תמונה איך יצא"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "סגור"
         }
       ],
@@ -677,38 +763,45 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "craft"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     },
     {
       "id": "noise_books",
-      "chat_type": "private",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "סיימת את הספר?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כן אתמול"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "איך היה?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אהבתי את הסוף"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "יש המשך?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כן בספרייה"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אקח מחר"
         }
       ],
@@ -719,90 +812,100 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "books"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     },
     {
       "id": "noise_class_project",
-      "chat_type": "group",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מי עושה את השקופית הראשונה?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אני"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "אני אעשה תמונות"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אפשר לשים מפה?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כן"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "איזה צבע רקע?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "לבן"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "עדיף כחול בהיר"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "טוב"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מי בודק שגיאות?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אני"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "שלחו כשמוכן"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "עוד רגע"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "העליתי"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "פתחתי"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "נראה טוב"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "חסרה כותרת"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "מוסיף"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "עכשיו מעולה"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "יאללה סיימנו"
         }
       ],
@@ -813,102 +916,113 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "class_project"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "noise_movie",
-      "chat_type": "group",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "איזה סרט רואים?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "קומדיה"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "יש משהו חדש?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "ראיתי טריילר נחמד"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "מה השם?"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "רגע מחפש"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מצאתי"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "זה שעה וחצי"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "מתאים"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "יש כתוביות?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כן"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "מתי מתחילים?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אחרי ארוחת ערב"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "בשמונה?"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "סבבה"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אני מכין פופקורן"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אני מביא שתייה"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "איזה טעם?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "לימון"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "יש גם תפוזים"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "מעולה"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "כבר בחרתי מקום"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "נתראה"
         }
       ],
@@ -919,46 +1033,54 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "movie"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "noise_pet",
-      "chat_type": "private",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "הכלב שלי נרדם על הספה"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "איזה חמוד"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "הוא ממש אוהב את השמיכה"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "שלח תמונה"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "רגע"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "חחח איזה מתוק"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "עכשיו הוא קם"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "הלך לשתות"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מתוק"
         }
       ],
@@ -969,122 +1091,135 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "pet"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     },
     {
       "id": "noise_cooking",
-      "chat_type": "group",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מי מכין פנקייקים?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אני"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "צריך קמח?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "יש"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כמה ביצים?"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "שתיים"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "יש חלב?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כן"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "מערבבים קודם?"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "כן"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אני מביא מייפל"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "יש גם שוקולד"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מעולה"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "המחבת מוכנה"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "יצא הראשון"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "איך יצא?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "עגול בערך 😂"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "חחח"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "השני יותר טוב"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "ריח טוב"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "תשמרו לי אחד"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "ברור"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "יש עוד בלילה"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "תכינו עוד ארבע"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "סבבה"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "מוכן"
         },
         {
-          "sender": "other_2",
+          "sender": "איתי",
           "text": "יאללה באים"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "בתיאבון"
         }
       ],
@@ -1095,30 +1230,36 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "cooking"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "noise_meetup",
-      "chat_type": "private",
       "messages": [
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "ניפגש בספרייה?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "כן"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מתי?"
         },
         {
-          "sender": "other",
+          "sender": "דניאל",
           "text": "בחמש"
         },
         {
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "סגור"
         }
       ],
@@ -1129,6 +1270,10 @@
         "origin": "synthetic",
         "review_status": "ai_reviewed",
         "topic": "meetup"
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     }
   ]

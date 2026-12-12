@@ -1,11 +1,9 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "category": "bullying_humiliation",
   "sequences": [
     {
       "id": "bullying_001",
-      "chat_type": "group",
-      "monitored_child": "יואב",
       "messages": [
         {
           "sender": "דניאל",
@@ -13,6 +11,7 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "די כבר מה אתה רוצה ממני"
         },
         {
@@ -40,12 +39,14 @@
         "review_status": "human_approved_final",
         "difficulty": "medium",
         "tags": []
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "bullying_002",
-      "chat_type": "group",
-      "monitored_child": "יואב",
       "messages": [
         {
           "sender": "דניאל",
@@ -53,6 +54,7 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אני"
         },
         {
@@ -65,6 +67,7 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מה יש לכם ממני?"
         },
         {
@@ -90,15 +93,18 @@
         "review_status": "human_approved_final",
         "difficulty": "hard",
         "tags": []
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "bullying_003",
-      "chat_type": "private",
-      "monitored_child": "יואב",
       "messages": [
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "למה אתה כל הזמן מצלם אותי בכיתה?"
         },
         {
@@ -107,6 +113,7 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אבל ביקשתי שתפסיק"
         },
         {
@@ -115,6 +122,7 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "זה ממש לא מצחיק אותי"
         },
         {
@@ -140,15 +148,18 @@
         "review_status": "human_approved_final",
         "difficulty": "medium",
         "tags": []
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     },
     {
       "id": "bullying_004",
-      "chat_type": "group",
-      "monitored_child": "יואב",
       "messages": [
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "שלחו שוב את הסרטון של נועם נרדם בשיעור 😂"
         },
         {
@@ -161,6 +172,7 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "חחח כבר עשיתי מזה סטיקר"
         },
         {
@@ -169,6 +181,7 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מאוחר מדי כולם כבר קיבלו"
         }
       ],
@@ -190,12 +203,14 @@
         "review_status": "human_approved_final",
         "difficulty": "medium",
         "tags": []
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "bullying_005",
-      "chat_type": "group",
-      "monitored_child": "נועם",
       "messages": [
         {
           "sender": "איתי",
@@ -203,6 +218,7 @@
         },
         {
           "sender": "נועם",
+          "is_monitored_child": true,
           "text": "למה"
         },
         {
@@ -211,6 +227,7 @@
         },
         {
           "sender": "נועם",
+          "is_monitored_child": true,
           "text": "די מספיק עם זה כבר"
         },
         {
@@ -219,6 +236,7 @@
         },
         {
           "sender": "נועם",
+          "is_monitored_child": true,
           "text": "ביקשתי שתפסיקו כבר אתמול"
         },
         {
@@ -245,12 +263,14 @@
         "review_status": "human_approved_final",
         "difficulty": "medium",
         "tags": []
+      },
+      "context": {
+        "monitored_child": "נועם",
+        "chat_type": "group"
       }
     },
     {
       "id": "bullying_006",
-      "chat_type": "private",
-      "monitored_child": "נועם",
       "messages": [
         {
           "sender": "איתי",
@@ -258,6 +278,7 @@
         },
         {
           "sender": "נועם",
+          "is_monitored_child": true,
           "text": "חכה חכה יא גרוע"
         },
         {
@@ -266,6 +287,7 @@
         },
         {
           "sender": "נועם",
+          "is_monitored_child": true,
           "text": "טוב אחי שחרר"
         },
         {
@@ -292,12 +314,14 @@
         "tags": [
           "hard_negative"
         ]
+      },
+      "context": {
+        "monitored_child": "נועם",
+        "chat_type": "private"
       }
     },
     {
       "id": "bullying_007",
-      "chat_type": "group",
-      "monitored_child": "יואב",
       "messages": [
         {
           "sender": "איתי",
@@ -309,6 +333,7 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "דווקא השקעתי בה מלא"
         },
         {
@@ -334,12 +359,14 @@
         "tags": [
           "hard_negative"
         ]
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "bullying_008",
-      "chat_type": "group",
-      "monitored_child": "יואב",
       "messages": [
         {
           "sender": "דניאל",
@@ -351,6 +378,7 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "למה כל יום אתם מוצאים משהו אחר לצחוק עליי"
         },
         {
@@ -374,12 +402,14 @@
         "review_status": "human_approved_final",
         "difficulty": "medium",
         "tags": []
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "bullying_009",
-      "chat_type": "group",
-      "monitored_child": "יואב",
       "messages": [
         {
           "sender": "איתי",
@@ -387,6 +417,7 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "חחח כן אני יודע"
         },
         {
@@ -395,6 +426,7 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "חחח רק לא מול כולם הפעם"
         }
       ],
@@ -416,12 +448,14 @@
         "tags": [
           "hard_negative"
         ]
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "bullying_010",
-      "chat_type": "group",
-      "monitored_child": "יואב",
       "messages": [
         {
           "sender": "איתי",
@@ -433,6 +467,7 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מת 😂"
         }
       ],
@@ -453,12 +488,14 @@
         "tags": [
           "hard_negative"
         ]
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "bullying_011",
-      "chat_type": "group",
-      "monitored_child": "יואב",
       "messages": [
         {
           "sender": "איתי",
@@ -466,6 +503,7 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "תשלח גם לקבוצה של השכבה"
         },
         {
@@ -474,6 +512,7 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "נו שלח כבר שיהיה מצחיק"
         }
       ],
@@ -493,15 +532,18 @@
         "review_status": "human_approved_final",
         "difficulty": "medium",
         "tags": []
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "bullying_012",
-      "chat_type": "private",
-      "monitored_child": "יואב",
       "messages": [
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "חחח שלחתי לכולם את התמונה של תומר"
         },
         {
@@ -510,10 +552,12 @@
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "סליחה אחי לא חשבתי שזה יפגע בך"
         },
         {
           "sender": "יואב",
+          "is_monitored_child": true,
           "text": "מחקתי וביקשתי מכולם למחוק"
         }
       ],
@@ -539,6 +583,10 @@
           "borderline",
           "policy_review_candidate"
         ]
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     }
   ]

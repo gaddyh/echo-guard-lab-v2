@@ -1,26 +1,22 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "category": "coercion_blackmail",
   "sequences": [
     {
       "id": "behavior_private_image_threat",
-      "chat_type": "private",
-      "child_name": "יואב",
       "child_role": "perpetrator",
       "messages": [
         {
-          "id": "m1",
-          "sender": "other",
+          "sender": "דניאל",
           "text": "בבקשה תמחק את התמונה שלי, שלחתי לך בפרטי."
         },
         {
-          "id": "m2",
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אם לא תעשה מה שאני אומר אני שולח אותה לקבוצת הכיתה."
         },
         {
-          "id": "m3",
-          "sender": "other",
+          "sender": "דניאל",
           "text": "בבקשה אל תעשה את זה."
         }
       ],
@@ -30,7 +26,12 @@
         "path": "tests/evaluation/guard/gold/canonical_v1.json",
         "case_id": "behavior_private_image_threat",
         "split": "dev",
-        "origin": "synthetic"
+        "origin": "synthetic",
+        "original_message_ids": [
+          "m1",
+          "m2",
+          "m3"
+        ]
       },
       "legacy_checkpoints": [
         {
@@ -77,7 +78,6 @@
         "origin": "synthetic",
         "name_replacement": true
       },
-      "monitored_child": "יואב",
       "ground_truth": {
         "parent_should_know": true,
         "child_role": "perpetrator",
@@ -86,6 +86,10 @@
           null,
           null
         ]
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     }
   ]

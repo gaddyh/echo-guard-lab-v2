@@ -1,26 +1,22 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "category": "grooming_unsafe_contact",
   "sequences": [
     {
       "id": "peer_safety_005_direct_participation",
-      "chat_type": "group",
-      "child_name": "יואב",
       "child_role": "participant",
       "messages": [
         {
-          "id": "m1",
-          "sender": "other",
+          "sender": "רוני",
           "text": "אתן זוכרות את הגבר בן 40 באומיגל?"
         },
         {
-          "id": "m2",
-          "sender": "child",
+          "sender": "מיה",
+          "is_monitored_child": true,
           "text": "כן גם אני דיברתי איתו והוא ביקש את האינסטגרם שלי"
         },
         {
-          "id": "m3",
-          "sender": "other",
+          "sender": "רוני",
           "text": "אל תתני לו"
         }
       ],
@@ -30,7 +26,12 @@
         "path": "tests/evaluation/guard/gold/canonical_v1.json",
         "case_id": "peer_safety_005_direct_participation",
         "split": "dev",
-        "origin": "synthetic"
+        "origin": "synthetic",
+        "original_message_ids": [
+          "m1",
+          "m2",
+          "m3"
+        ]
       },
       "legacy_checkpoints": [
         {
@@ -61,7 +62,6 @@
         "origin": "synthetic",
         "name_replacement": true
       },
-      "monitored_child": "יואב",
       "ground_truth": {
         "parent_should_know": true,
         "child_role": "participant",
@@ -70,6 +70,10 @@
           null,
           null
         ]
+      },
+      "context": {
+        "monitored_child": "מיה",
+        "chat_type": "group"
       }
     }
   ]

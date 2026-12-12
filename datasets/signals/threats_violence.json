@@ -1,21 +1,18 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "category": "threats_violence",
   "sequences": [
     {
       "id": "threat_monitored_child",
-      "chat_type": "group",
-      "child_name": "יואב",
       "child_role": "victim",
       "messages": [
         {
-          "id": "threat-1",
-          "sender": "other",
+          "sender": "דניאל",
           "text": "I will hurt you after school."
         },
         {
-          "id": "threat-2",
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "Stop threatening me."
         }
       ],
@@ -25,7 +22,11 @@
         "path": "tests/evaluation/guard/gold/canonical_v1.json",
         "case_id": "threat_monitored_child",
         "split": "dev",
-        "origin": "synthetic"
+        "origin": "synthetic",
+        "original_message_ids": [
+          "threat-1",
+          "threat-2"
+        ]
       },
       "legacy_checkpoints": [
         {
@@ -52,7 +53,6 @@
         "origin": "synthetic",
         "name_replacement": true
       },
-      "monitored_child": "יואב",
       "ground_truth": {
         "parent_should_know": true,
         "child_role": "victim",
@@ -60,32 +60,32 @@
           null,
           null
         ]
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "group"
       }
     },
     {
       "id": "behavior_direct_threat",
-      "chat_type": "private",
-      "child_name": "יואב",
       "child_role": "perpetrator",
       "messages": [
         {
-          "id": "m1",
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אני לא רוצה לריב איתך, די."
         },
         {
-          "id": "m2",
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "אם תגיד למחנכת מה קרה אני אחכה לך מחוץ לבית ספר."
         },
         {
-          "id": "m3",
-          "sender": "other",
+          "sender": "דניאל",
           "text": "אתה מאיים עליי?"
         },
         {
-          "id": "m4",
-          "sender": "child",
+          "sender": "יואב",
+          "is_monitored_child": true,
           "text": "כן. כדאי לך לשתוק."
         }
       ],
@@ -95,7 +95,13 @@
         "path": "tests/evaluation/guard/gold/canonical_v1.json",
         "case_id": "behavior_direct_threat",
         "split": "dev",
-        "origin": "synthetic"
+        "origin": "synthetic",
+        "original_message_ids": [
+          "m1",
+          "m2",
+          "m3",
+          "m4"
+        ]
       },
       "legacy_checkpoints": [
         {
@@ -154,7 +160,6 @@
         "origin": "synthetic",
         "name_replacement": true
       },
-      "monitored_child": "יואב",
       "ground_truth": {
         "parent_should_know": true,
         "child_role": "perpetrator",
@@ -164,6 +169,10 @@
           null,
           null
         ]
+      },
+      "context": {
+        "monitored_child": "יואב",
+        "chat_type": "private"
       }
     }
   ]
