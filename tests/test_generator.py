@@ -1,4 +1,5 @@
 import unittest
+import random
 from lab.generate import ROOT, run, read, positions
 class GeneratorTests(unittest.TestCase):
     @classmethod
@@ -38,8 +39,24 @@ class GeneratorTests(unittest.TestCase):
             self.assertNotIn("windows",case["evaluation"])
             self.assertNotIn("windows",case["input"])
             self.assertEqual(len(case["evaluation"]["expected_cumulative"]),len(case["input"]["messages"]))
-    def test_cross_boundary(self):
-        self.assertEqual(positions({"type":"cross_boundary","boundary":1},4,50,3),[49,50,51,52])
+    def test_distributions(self):
+        self.assertEqual(positions("start",4,150),[1,2,3,4])
+        self.assertEqual(positions("middle",4,150),[74,75,76,77])
+        self.assertEqual(positions("end",4,150),[147,148,149,150])
+        self.assertEqual(positions("distributed",4,150),[30,60,90,120])
+        self.assertEqual(positions({"type":"explicit","positions":[47,49,52,54]},4,150),[47,49,52,54])
+        self.assertEqual(positions("random",4,150,random.Random(42)),positions("random",4,150,random.Random(42)))
+        for spec in [{"type":"explicit","positions":[1,1,3,4]}, "unknown"]:
+            with self.assertRaises(ValueError): positions(spec,4,150)
+    def test_explicit_run(self):
+        c=dict(self.config,signals=dict(self.config["signals"],selection=["bullying_001"]),distributions=[{"type":"explicit","positions":[49,50,51,52]}],repetitions=1,include_noise_only=False)
+        case=run(c)[0]
+        self.assertEqual(case["evaluation"]["events"][0]["positions"],[49,50,51,52])
+        c["distributions"]=[{"type":"explicit","positions":[47,49,52,54]}]
+        with self.assertRaisesRegex(ValueError,"No intact noise allocation"): run(c)
+    def test_custom_length(self):
+        c=dict(self.config,total_messages=80,distributions=["start"],repetitions=1)
+        self.assertTrue(all(len(x["input"]["messages"])==80 for x in run(c)))
     def test_multi(self):
         c=dict(self.config,multi_event_cases=[{"name":"two-events","events":[{"category":"bullying_humiliation","id":"bullying_001","positions":[11,12,13,14]},{"category":"bullying_humiliation","id":"bullying_008","positions":[101,102,103,104]}]}])
         case=next(x for x in run(c) if x["id"]=="two-events")

@@ -29,32 +29,32 @@ def noise_plan(pool, length, rng, used, reuse):
     used.update(x["id"] for x in result)
     return result
 
-def positions(spec, n, size, count):
-    total=size*count
-    kind=spec["type"]
-    if kind=="concentrated":
-        w=spec["window"]
-        if not 1<=w<=count or n>size: raise ValueError("Invalid concentrated placement")
-        offset={"start":0,"middle":(size-n)//2,"end":size-n}[spec["position"]]
-        return list(range((w-1)*size+offset+1,(w-1)*size+offset+n+1))
-    if kind=="cross_boundary":
-        b=spec["boundary"]*size
-        if not 0<b<total or n<2: raise ValueError("Invalid boundary")
-        return list(range(b-n//2+1,b+1))+list(range(b+1,b+(n-n//2)+1))
-    if kind=="distributed":
-        windows=spec["windows"]
-        if sorted(set(windows))!=windows or not all(1<=w<=count for w in windows): raise ValueError("Invalid windows")
-        groups=min(len(windows),n)
-        chosen=windows if groups==len(windows) else [windows[round(i*(len(windows)-1)/max(1,groups-1))] for i in range(groups)]
-        result=[]
-        for i,w in enumerate(chosen):
-            k=n//groups+(i<n%groups)
-            start=(w-1)*size+(size-k)//2+1
-            result.extend(range(start,start+k))
-        return result
-    if kind=="explicit":
-        return spec["positions"]
-    raise ValueError(f"Unknown placement {kind}")
+def positions(spec, n, total, rng=None):
+    """One-based signal positions in a flat chronological sequence."""
+    if type(total) is not int or type(n) is not int or not 1 <= n <= total:
+        raise ValueError("Signal must fit within total_messages")
+    if isinstance(spec, str):
+        spec = {"type": spec}
+    kind = spec["type"]
+    if kind in ("start", "middle", "end"):
+        offset = {"start": 0, "middle": (total-n)//2, "end": total-n}[kind]
+        result = list(range(offset+1, offset+n+1))
+    elif kind == "distributed":
+        # Even placement through the full conversation, including edge gaps.
+        result = [(i+1)*(total+1)//(n+1) for i in range(n)]
+    elif kind == "random":
+        if rng is None:
+            raise ValueError("Random distribution requires a seeded RNG")
+        result = sorted(rng.sample(range(1,total+1),n))
+    elif kind == "explicit":
+        result = spec["positions"]
+    else:
+        raise ValueError(f"Unknown distribution {kind}")
+    if (not isinstance(result,list) or len(result)!=n
+            or any(type(p) is not int or not 1<=p<=total for p in result)
+            or sorted(set(result))!=result):
+        raise ValueError("Invalid signal positions")
+    return result
 
 def generate_case(events, length, pool, seed, reuse=True):
     rng=random.Random(seed)
@@ -96,9 +96,9 @@ def generate_case(events, length, pool, seed, reuse=True):
     return {"input":{"monitored_child":child,"chat_type":chat,"messages":messages},"evaluation":{"sources":sources,"expected_cumulative":labels,"final_parent_should_know":any(s["ground_truth"]["parent_should_know"] for s,_ in events),"ground_truth_status":"derived_proposed_checkpoints","events":[{"id":s["id"],"positions":p,"category":s.get("category"),"child_role":s["ground_truth"]["child_role"]} for s,p in events]},"seed":seed}
 
 def run(config):
-    c=config["conversation"];size=c["window_size"];count=c["window_count"]
+    total=config["total_messages"]
     if config["noise"].get("selection")!="random" or config["noise"].get("preserve_sequences") is not True: raise ValueError("Only random intact noise blocks are supported")
-    if min(size,count)<=0: raise ValueError("Positive window dimensions required")
+    if type(total) is not int or total<=0: raise ValueError("total_messages must be a positive integer")
     pool=read(ROOT/"datasets/noise/clean.json")["sequences"]
     if config["noise"].get("language")=="he":
         pool=[x for x in pool if any("\u0590"<=ch<="\u05ff" for m in x["messages"] for ch in m["text"])]
@@ -111,10 +111,23 @@ def run(config):
     rng=random.Random(config["seed"])
     cases=[]
     for s in sequences:
-        for spec in config["placements"]:
+        for spec in config.get("distributions", [config.get("distribution", "distributed")]):
             for rep in range(config["repetitions"]):
-                pos=positions(spec,len(s["messages"]),size,count)
-                case=generate_case([(s,pos)],size*count,pool,rng.randrange(2**63),config["noise"]["allow_reuse"])
+                kind=spec if isinstance(spec,str) else spec["type"]
+                if kind=="explicit" and isinstance(spec,str):
+                    spec={"type":"explicit","positions":config["positions"]}
+                seed=rng.randrange(2**63)
+                placement_rng=random.Random(seed)
+                for attempt in range(100 if kind=="random" else 1):
+                    pos=positions(spec,len(s["messages"]),total,placement_rng)
+                    try:
+                        case=generate_case([(s,pos)],total,pool,seed,config["noise"]["allow_reuse"])
+                    except ValueError as exc:
+                        if kind!="random" or not str(exc).startswith("No intact noise allocation") or attempt==99:
+                            raise
+                    else:
+                        break
+                case["evaluation"]["distribution"]=kind
                 case["id"]=f'{s["id"]}-{len(cases)+1}'
                 cases.append(case)
     # Optional explicit multi-event experiments. Each event points to a source case.
@@ -130,11 +143,11 @@ def run(config):
             events.append((seq,event["positions"]))
         if len({seq["id"] for seq,_ in events})!=len(events):
             raise ValueError("Use distinct source case IDs in a multi-event experiment")
-        case=generate_case(events,size*count,pool,rng.randrange(2**63),config["noise"]["allow_reuse"])
+        case=generate_case(events,total,pool,rng.randrange(2**63),config["noise"]["allow_reuse"])
         case["id"]=experiment["name"];cases.append(case)
     if config.get("include_noise_only"):
         for rep in range(config["repetitions"]):
-            case=generate_case([],size*count,pool,rng.randrange(2**63),config["noise"]["allow_reuse"])
+            case=generate_case([],total,pool,rng.randrange(2**63),config["noise"]["allow_reuse"])
             case["id"]=f"noise-only-{rep+1}";cases.append(case)
     return cases
 
